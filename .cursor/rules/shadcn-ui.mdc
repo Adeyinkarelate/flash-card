@@ -1,0 +1,58 @@
+---
+alwaysApply: true
+---
+
+---
+description: Enforces shadcn/ui for all UI components across the project
+globs: **/*.tsx,**/*.jsx
+alwaysApply: true
+---
+
+# UI System (shadcn/ui)
+
+This project uses **shadcn/ui** for all UI components.
+
+## Core Rules
+
+- Always use shadcn/ui components for UI elements
+- Never use raw HTML elements (`<button>`, `<input>`, etc.) if a shadcn equivalent exists
+- Prefer composition of existing shadcn components
+- Import components from `components/ui`
+
+## Setup
+
+If shadcn/ui is **not initialized**, run:
+
+```bash
+npx shadcn@latest init
+```
+
+If a **component is not installed**, add it with:
+
+```bash
+npx shadcn@latest add <component-name>
+```
+
+Example — adding the Button component:
+
+```bash
+npx shadcn@latest add button
+```
+
+## Behavior
+
+Before creating any UI element:
+1. Check if a shadcn/ui component exists for it
+2. If it exists but is not installed → run `npx shadcn@latest add <component-name>`
+3. If no shadcn equivalent exists → build a custom component using Tailwind CSS
+
+## Styling
+
+- Use Tailwind CSS alongside shadcn/ui
+- Maintain consistent spacing, typography, and layout
+- Avoid inline styles
+
+## Standard
+
+- Follow official shadcn/ui patterns and best practices
+- Ensure UI consistency across the entire application
